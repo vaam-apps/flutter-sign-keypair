@@ -10,7 +10,7 @@ point.
 
 So there is no "upgrade the storage of the existing key" path. Concretely:
 
-```
+```text
 generate inside the element  →  new private key  →  new public key
                                                  →  the backend's registered key is stale
                                                  →  re-enrolment
