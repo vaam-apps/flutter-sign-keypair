@@ -65,6 +65,16 @@ export default defineMd3Config({
           { text: "API overview", link: "/guide/api" },
           { text: "Errors", link: "/guide/errors" },
           { text: "Platform notes & limitations", link: "/guide/platforms" },
+          { text: "Keys and backing", link: "/guide/keys" },
+          { text: "Usage notes", link: "/guide/usage" },
+        ],
+      },
+      {
+        text: "Architecture",
+        items: [
+          { text: "Introduction and goals", link: "/architecture/01-introduction-and-goals" },
+          { text: "Solution strategy", link: "/architecture/04-solution-strategy" },
+          { text: "Quality requirements", link: "/architecture/10-quality-requirements" },
         ],
       },
       {
