@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/vaam-apps/flutter-sign-keypair/compare/v0.1.3...v0.1.4) (2026-12-03)
+
+
+### Documentation
+
+* plain-language pass on every page ([#10](https://github.com/vaam-apps/flutter-sign-keypair/issues/10)) ([ab90d06](https://github.com/vaam-apps/flutter-sign-keypair/commit/ab90d06812014e0b591ae20d2decf9162a6974e2))
+* tiny pages, a small arc42 and a short README ([#8](https://github.com/vaam-apps/flutter-sign-keypair/issues/8)) ([8fd8fc3](https://github.com/vaam-apps/flutter-sign-keypair/commit/8fd8fc33244243c2b102ec7b1078738390eaaf89))
+
 ## [0.1.3](https://github.com/vaam-apps/flutter-sign-keypair/compare/v0.1.2...v0.1.3) (2026-10-21)
 
 
