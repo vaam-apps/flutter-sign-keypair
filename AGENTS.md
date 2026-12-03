@@ -20,6 +20,6 @@ cd docs && pnpm install && pnpm build        # the docs site; a dead link fails 
   500 words at most.
 - The architecture is the arc42 in `docs/architecture/`. Update the section a
   change alters in the same pull request.
-- A change to the wire vocabulary changes Dart, `Wire.kt` and the Swift source
+- A change to the wire vocabulary changes `models.dart`, `Wire.kt` and `Wire.swift`
   together; the wire-contract tests pin all three.
 - Conventional Commits; CI checks the pull request title.

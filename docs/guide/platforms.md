@@ -121,13 +121,13 @@ software fallback, and says so. If you need hardware there, the plugin's
 
 ## Platform support
 
-| Platform | Implementation | Backing reported | Status |
-|---|---|---|---|
-| **Android** | `AndroidKeyStore` + `java.security.Signature` | `strongBox` → `tee` → `software` | Implemented, tested on device/emulator |
-| **iOS** | `SecKeyCreateSignature`, Secure Enclave | `secureEnclave` / `keychain` | Implemented, tested on simulator |
-| **macOS** | Same Swift source as iOS (symlinked) | `secureEnclave` / `keychain` | Implemented, shares its test suite with iOS |
-| **Web** | Pure-Dart `pointycastle` fallback | `software` | Implemented, unit-tested |
-| **Windows / Linux** | Pure-Dart fallback | `software` | **No native implementation.** See below |
+| Platform            | Implementation                                | Backing reported                 | Status                                      |
+| ------------------- | --------------------------------------------- | -------------------------------- | ------------------------------------------- |
+| **Android**         | `AndroidKeyStore` + `java.security.Signature` | `strongBox` → `tee` → `software` | Implemented, tested on device/emulator      |
+| **iOS**             | `SecKeyCreateSignature`, Secure Enclave       | `secureEnclave` / `keychain`     | Implemented, tested on simulator            |
+| **macOS**           | Same Swift source as iOS (symlinked)          | `secureEnclave` / `keychain`     | Implemented, shares its test suite with iOS |
+| **Web**             | Pure-Dart `pointycastle` fallback             | `software`                       | Implemented, unit-tested                    |
+| **Windows / Linux** | Pure-Dart fallback                            | `software`                       | **No native implementation.** See below     |
 
 The Secure Enclave supports exactly one curve — NIST P-256 — which is also
 the curve JWS ES256 requires, so there is no protocol mismatch to work around.
