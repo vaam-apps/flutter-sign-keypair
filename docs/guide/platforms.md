@@ -118,3 +118,35 @@ software fallback, and says so. If you need hardware there, the plugin's
   return Android key attestation certificates or any Apple equivalent, so your
   backend cannot independently check that claim.
 - **Exporting a private key.** There is no API for it, by design.
+
+## Platform support
+
+| Platform            | Implementation                                | Backing reported                 | Status                                      |
+| ------------------- | --------------------------------------------- | -------------------------------- | ------------------------------------------- |
+| **Android**         | `AndroidKeyStore` + `java.security.Signature` | `strongBox` → `tee` → `software` | Implemented, tested on device/emulator      |
+| **iOS**             | `SecKeyCreateSignature`, Secure Enclave       | `secureEnclave` / `keychain`     | Implemented, tested on simulator            |
+| **macOS**           | Same Swift source as iOS (symlinked)          | `secureEnclave` / `keychain`     | Implemented, shares its test suite with iOS |
+| **Web**             | Pure-Dart `pointycastle` fallback             | `software`                       | Implemented, unit-tested                    |
+| **Windows / Linux** | Pure-Dart fallback                            | `software`                       | **No native implementation.** See below     |
+
+The Secure Enclave supports exactly one curve — NIST P-256 — which is also
+the curve JWS ES256 requires, so there is no protocol mismatch to work around.
+
+### Windows
+
+There is **no CNG (`BCrypt*`/`NCrypt*`) implementation**. Windows resolves to
+the pure-Dart fallback, so a Windows key is a software key and reports itself
+as such. This is a documented gap, not a silent degradation: `capabilities()`
+returns `KeyBacking.software` and `isHardwareBacked` is `false`. A caller that
+requires hardware should pass `requireHardware: true` and handle the
+`hardware_unavailable` failure.
+
+### The fallback is deliberately loud
+
+`SoftwareSecureSigner` exists so the app runs everywhere. It is slower than a
+native keystore and its keys are extractable, so every key it produces reports
+`KeyBacking.software` and `isHardwareBacked == false`. Log that flag; don't
+assume.
+
+Its default `InMemorySoftwareKeyStore` does **not** survive a restart. A web
+build that needs durable keys must inject a persistent `SoftwareKeyStore`.
