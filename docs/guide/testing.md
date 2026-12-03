@@ -23,8 +23,8 @@ than asserted. This page says what is tested where, and how to run it.
 ### Hardware backing on Android
 
 The instrumented suite drives the production `SecureKeyStore` class, not a
-copy of its key spec, so a change that made the shipped spec weaker would
-fail it. It asserts that `PrivateKey.getEncoded()` is `null`, which holds on
+copy of its key spec. So a change that made the shipped spec weaker would fail
+it. It asserts that `PrivateKey.getEncoded()` is `null`, which holds on
 every Android device, emulator included. Where the device has real secure
 hardware it also asserts that `KeyInfo.securityLevel` is
 `TRUSTED_ENVIRONMENT`, `STRONGBOX` or `UNKNOWN_SECURE`. On an emulator that
@@ -38,19 +38,24 @@ own unit tests driven by the **same** known-answer vectors. The vectors are
 real P-256 signatures produced with `openssl dgst -sha256 -sign`, chosen to hit
 the shapes that occur about once in 256 signatures. Each expected value was
 computed independently, re-encoded to DER and checked with
-`openssl dgst -sha256 -verify` against the real public key, so the
+`openssl dgst -sha256 -verify` against the real public key. So the
 expectations rest on a third-party implementation rather than on the code
 under test. They are known answers, not round trips: an encoder and a decoder
 that share a padding bug would round-trip happily.
 
-Covered in each language: a short `r`, a short `s`, both short, a high-bit
-component carrying DER's `0x00` sign byte, the `r=1, s=2` extreme, a zero
-component, long-form lengths, an always-64-bytes property check, and malformed
-input (empty, truncated, wrong tag, overrunning length, zero-length INTEGER,
-trailing bytes) that must fail cleanly instead of reading out of bounds.
+Covered in each language:
+
+- a short `r`, a short `s`, and both short;
+- a high-bit component carrying DER's `0x00` sign byte;
+- the `r=1, s=2` extreme, and a zero component;
+- long-form lengths;
+- an always-64-bytes property check;
+- malformed input that must fail cleanly instead of reading out of bounds:
+  empty, truncated, wrong tag, overrunning length, zero-length INTEGER,
+  trailing bytes.
 
 The Swift codec lives in its own `EcdsaSignatureCodec` type with no Flutter or
-Security-framework import, so `darwin_tests/` can test the shipped file (via a
+Security-framework import. So `darwin_tests/` can test the shipped file (via a
 symlink) without a simulator.
 
 ## Running the tests
@@ -95,6 +100,6 @@ first.
 The integration test also times 100 signatures through the plugin against a
 hand-rolled `pointycastle` signer in the same process and prints a
 `SECURE_SIGNER_BENCHMARK` line. It asserts no threshold, and the package
-publishes no speed-up figure: the number depends on the device, the build mode
-and whether the keystore is real hardware or an emulator's software
-keymaster. Numbers are only meaningful in profile mode.
+publishes no speed-up figure. The number depends on the device and the build
+mode. It also depends on whether the keystore is real hardware or an
+emulator's software keymaster. Numbers are only meaningful in profile mode.
