@@ -1,5 +1,26 @@
 # Introduction and goals
 
+`flutter_sign_keypair` signs with ECDSA P-256 (ES256) for device-bound
+authentication. The private key stays in the platform's secure element where
+there is one. Elsewhere a pure-Dart software signer says so.
+
+## Quality goals
+
+| Priority | Goal                                                           | Where it is explained                                                     |
+| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 1        | The private key is never extractable on Android, iOS and macOS | [How it works](../guide/how-it-works.md#what-never-leaves-the-device)     |
+| 2        | The reported backing is never stronger than the real one       | [Keys and backing](../guide/keys.md)                                      |
+| 3        | Enrolment is all or nothing: both keys, or neither             | [How it works](../guide/how-it-works.md#enrolment-both-keys-or-neither)   |
+| 4        | The software fallback is loud, never silent                    | [Platform notes](../guide/platforms.md#the-fallback-is-deliberately-loud) |
+
+## Stakeholders
+
+| Who                         | What they need                                                    |
+| --------------------------- | ----------------------------------------------------------------- |
+| Developers of a Flutter app | One API on every target, and an honest `isHardwareBacked`         |
+| The app's backend           | A compact JWS it can verify with the public key sent at enrolment |
+| The person using the app    | A biometric or passcode prompt only for sensitive operations      |
+
 ## Why this exists
 
 A device-bound authentication scheme typically needs to sign requests with a

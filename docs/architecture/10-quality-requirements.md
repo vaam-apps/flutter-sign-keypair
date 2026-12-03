@@ -65,11 +65,11 @@ error in all three languages**.
 
 An unrecognised wire value is handled deliberately, not incidentally:
 
-| Unknown value | Result | Why |
-|---|---|---|
-| backing tag | `KeyBacking.software` | Fail-safe. Under-reporting strength is harmless; over-reporting is a false security claim. |
-| error code | `SignerErrorCode.unknown`, raw string kept on `rawCode` | Diagnosable rather than flattened into a generic failure. |
-| method name | `notImplemented()` | What Flutter expects, and it lets a newer Dart side probe this build. |
+| Unknown value | Result                                                  | Why                                                                                        |
+| ------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| backing tag   | `KeyBacking.software`                                   | Fail-safe. Under-reporting strength is harmless; over-reporting is a false security claim. |
+| error code    | `SignerErrorCode.unknown`, raw string kept on `rawCode` | Diagnosable rather than flattened into a generic failure.                                  |
+| method name   | `notImplemented()`                                      | What Flutter expects, and it lets a newer Dart side probe this build.                      |
 
 The same vectors are asserted in all three suites (`wire_contract_test.dart`,
 `WireContractTest.kt`, `WireContractTests.swift`), which is what stops the
