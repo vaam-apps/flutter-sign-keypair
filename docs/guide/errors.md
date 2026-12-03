@@ -69,8 +69,9 @@ action, never as a reason to re-enrol or log out.
 ### `userAuthenticationRequired`
 
 - **Generating a user-present key** on a device with nothing to authenticate
-  against: no secure lock screen on Android (`KeyguardManager.isDeviceSecure`),
-  no passcode or biometric on iOS and macOS. The check runs before anything is
+  against. On Android that is no secure lock screen
+  (`KeyguardManager.isDeviceSecure`); on iOS and macOS, no passcode or
+  biometric. The check runs before anything is
   deleted, so an existing key survives it.
 - **Android, while signing:** `BiometricPrompt` errors `ERROR_NO_BIOMETRICS`,
   `ERROR_NO_DEVICE_CREDENTIAL`, `ERROR_HW_NOT_PRESENT`, `ERROR_HW_UNAVAILABLE`,
@@ -81,9 +82,9 @@ action, never as a reason to re-enrol or log out.
   the background produces. That last one is a bug in the calling code: sign
   with the user-present key only while the app is in front of the person.
 
-Note that a biometric lockout lands here too, so "go to Settings" is not
-always the right message: the person may only need to wait or use their
-device credential.
+A biometric lockout lands here too, so "go to Settings" is not always the
+right message. The person may only need to wait or use their device
+credential.
 
 ### `keyInvalidated`
 
@@ -113,7 +114,7 @@ for:
 - a user-present signature on Android when the activity is not a
   `FragmentActivity` (see [Getting started](./getting-started#android));
 - a user-present key on Android 7.0 to 10 (API 24 to 29) on a device with only
-  a PIN, pattern or password, because the key is biometric-only there and key
+  a PIN, pattern or password. The key is biometric-only there, so key
   generation itself throws;
 - a native call that returned nothing, or a native signature that is not 64
   bytes;

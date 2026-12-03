@@ -73,11 +73,11 @@ your backend's job.
 
 A device-bound credential is only as strong as the place its private key
 lives. A pure-Dart signer has to load the raw private scalar into the Dart
-heap for every signature, where a debugger, a heap dump or a memory-disclosure
+heap for every signature. There, a debugger, a heap dump or a memory-disclosure
 bug can read it. This plugin moves both the key and the signing operation into
-the platform keystore, so there is nothing in the process to read: on Android
-the keystore hands back a key handle whose `getEncoded()` is `null`, and on
-both platforms the secure element computes the signature.
+the platform keystore, so there is nothing in the process to read. On Android
+the keystore hands back a key handle whose `getEncoded()` is `null`. On both
+platforms the secure element computes the signature.
 
 ## Where it runs
 

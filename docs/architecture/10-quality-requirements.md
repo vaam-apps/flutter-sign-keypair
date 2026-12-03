@@ -5,24 +5,24 @@
 ### Signature correctness
 
 `test/jws_compatibility_test.dart` signs payloads with this package and with
-an independent reference JWS implementation (`test/support/reference_jws_signer.dart`),
-then verifies **both against the same public key** and asserts byte-identical
-output, which is stronger than "both verify". Several representative payload
+an independent reference JWS implementation (`test/support/reference_jws_signer.dart`).
+It then verifies **both against the same public key** and asserts
+byte-identical output, which is stronger than "both verify". Several representative payload
 shapes are covered, including accented French text, to exercise UTF-8 and
 JSON-encoding edge cases.
 
 On device, `example/integration_test/secure_signer_test.dart` verifies a real
-keystore signature against the JWK the plugin reported, plus the negative
-case, plus that `generateKey()` and `capabilities()` never disagree about
-hardware backing.
+keystore signature against the JWK the plugin reported. It also checks the
+negative case, and that `generateKey()` and `capabilities()` never disagree
+about hardware backing.
 
 ### Hardware backing
 
 Claims are checked, not assumed:
 
 - The Android instrumented test suite asserts `PrivateKey.getEncoded() == null`
-  (non-extractability — true on every Android device, including an emulator)
-  and, **where the device has a real secure element**, that
+  (non-extractability — true on every Android device, including an emulator).
+  **Where the device has a real secure element**, it also asserts that
   `KeyInfo.securityLevel` is `TRUSTED_ENVIRONMENT`, `STRONGBOX` or
   `UNKNOWN_SECURE`. On an emulator that assertion is *skipped*, not passed —
   an emulator ships a software keymaster and cannot prove hardware residency.
@@ -35,30 +35,34 @@ Claims are checked, not assumed:
 
 Every platform ECDSA API emits ASN.1 DER; JWS ES256 requires IEEE P1363
 (`r‖s`, 32 bytes each). The conversion exists three times — Dart, Kotlin,
-Swift — and **each has its own isolated unit tests**, driven by the *same*
-known-answer vectors, which cross-validates the implementations against one
+Swift — and **each has its own isolated unit tests**. The *same* known-answer
+vectors drive all three, which cross-validates the implementations against one
 another.
 
 The vectors are genuine P-256 signatures produced by `openssl dgst -sha256
 -sign`, selected to hit the shapes that occur only ~1 time in 256. Each
 expected value was computed independently, re-encoded to DER, and confirmed
-with `openssl dgst -sha256 -verify` against the real public key — so the
+with `openssl dgst -sha256 -verify` against the real public key. So the
 expectations are anchored to a third-party implementation rather than to our
 own output. Known answers, not round-trips: a round-trip can be
 self-consistently wrong (an encoder and decoder sharing a padding bug cancel
 out).
 
-Covered in each language: a short `r`, a short `s`, both components short, a
-high-bit component carrying DER's `0x00` sign byte, the `r=1, s=2` extreme, a
-zero component, long-form lengths, an always-64-bytes property check, and
-several malformed inputs (empty, truncated, wrong tag, overrunning length,
-zero-length INTEGER, trailing bytes) that must fail cleanly rather than read
-out of bounds.
+Covered in each language:
+
+- a short `r`, a short `s`, and both components short;
+- a high-bit component carrying DER's `0x00` sign byte;
+- the `r=1, s=2` extreme, and a zero component;
+- long-form lengths;
+- an always-64-bytes property check;
+- several malformed inputs that must fail cleanly rather than read out of
+  bounds: empty, truncated, wrong tag, overrunning length, zero-length INTEGER,
+  trailing bytes.
 
 ### The wire contract
 
-Strings cross the method channel because that is all a channel can carry, but
-each language maps wire↔enum in exactly one place (`models.dart`, `Wire.kt`,
+Strings cross the method channel because that is all a channel can carry.
+Each language maps wire↔enum in exactly one place (`models.dart`, `Wire.kt`,
 `Wire.swift`) and compares on enums everywhere else. Dispatch is an exhaustive
 `when`/`switch` with no `else`/`default`, so **adding a member is a compile
 error in all three languages**.

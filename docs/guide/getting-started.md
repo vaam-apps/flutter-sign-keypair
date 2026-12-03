@@ -106,8 +106,8 @@ in the Secure Enclave on Macs that have one. On a Mac without one, keys report
 
 There is no native code to set up. These platforms use `SoftwareSecureSigner`,
 whose keys report `KeyBacking.software`. Its default key store is **in memory
-and does not survive a restart**; inject a persistent `SoftwareKeyStore` if
-you need durable keys there (see [the API overview](./api#software-fallback)).
+and does not survive a restart**. If you need durable keys there, inject a
+persistent `SoftwareKeyStore` (see [the API overview](./api#software-fallback)).
 User-present keys are not available on these platforms at all: the fallback
 refuses to create one (`hardwareUnavailable`), and so `generateDeviceKeys()`
 always fails there. Use `generateKey()` for the ambient key alone.
@@ -156,15 +156,15 @@ Future<void> enrolAndSign() async {
 
 ::: warning Always pass `reason` for user-present keys
 On Android, a user-present signature without a `reason` shows the plugin's
-default prompt copy, which is French: the title "Authentification requise"
-and, on Android 7 to 10, a cancel button "Annuler". On iOS and macOS the system
+default prompt copy, which is French. The title is "Authentification requise".
+On Android 7 to 10 there is also a cancel button, "Annuler". On iOS and macOS the system
 shows its own generic text instead. Treat seeing either in production as a
 bug.
 :::
 
-If the device cannot make the user-present key (no screen lock, no biometric,
-or the fallback signer), `generateDeviceKeys` throws and removes the ambient
-key it has just created, so the device is not left half-enrolled. To demand
+The device may be unable to make the user-present key: no screen lock, no
+biometric, or the fallback signer. Then `generateDeviceKeys` throws and removes
+the ambient key it has just created, so the device is not left half-enrolled. To demand
 hardware and fail otherwise, pass `requireHardware: true`. Both behaviours are
 described in [How it works](./how-it-works#enrolment-both-keys-or-neither).
 

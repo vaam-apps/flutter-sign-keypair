@@ -35,26 +35,30 @@ final sensitive = await signer.signCompactJws(
 ```
 
 `SecureSignerException.code` distinguishes the three ways a user-present
-signature fails, and they need different handling: `userAuthenticationCancelled`
-is a person changing their mind (do nothing), `userAuthenticationRequired` is
-a device with no screen lock (send them to Settings), and `keyInvalidated`
-means a biometric was re-enrolled — generate a fresh user-present key and
-register its thumbprint. None of the three is a reason to log the user out or
-to re-run the enrolment ceremony.
+signature fails, and they need different handling:
 
-The API is shaped around one specific job — build a JSON payload, wrap it in a
-fixed `{"alg":"ES256","typ":"JWT"}` header, sign, emit compact JWS — rather
-than a general-purpose crypto surface. If you need a raw signature over your
-own signing input instead, use `signRaw`.
+- `userAuthenticationCancelled` is a person changing their mind (do nothing).
+- `userAuthenticationRequired` is a device with no screen lock (send them to
+  Settings).
+- `keyInvalidated` means a biometric was re-enrolled. Generate a fresh
+  user-present key and register its thumbprint.
+
+None of the three is a reason to log the user out or to re-run the enrolment
+ceremony.
+
+The API is shaped around one specific job rather than a general-purpose
+crypto surface. The job: build a JSON payload, wrap it in a fixed
+`{"alg":"ES256","typ":"JWT"}` header, sign, emit compact JWS. If you need a raw
+signature over your own signing input instead, use `signRaw`.
 
 ## The default biometric prompt copy is French — override it
 
 The native Android prompt's default title (`"Authentification requise"`) and
 cancel button (`"Annuler"`) are French strings, carried over from this
 package's origin. They are used **only** when a `sign()` call for a
-user-present key omits `reason` — every call site should pass its own
-localized `reason`, which both the Android `BiometricPrompt` and the iOS/macOS
-`LAContext.localizedReason` will show in its place. Treat seeing the default
+user-present key omits `reason`. Every call site should pass its own localized
+`reason`. Both the Android `BiometricPrompt` and the iOS/macOS
+`LAContext.localizedReason` show it in their place. Treat seeing the default
 string in production as a bug: a call that forgot to localize its prompt.
 
 ## Signatures are not stable

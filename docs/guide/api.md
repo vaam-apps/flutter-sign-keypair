@@ -155,10 +155,14 @@ the channel's tags; an unknown tag becomes `software`. See
 
 ### `SecureSignerException` and `SignerErrorCode`
 
-Every platform failure arrives as a `SecureSignerException` with a `code`
-(`SignerErrorCode`), the `rawCode` string exactly as the platform sent it, a
-`message` that never contains key material, and optional `details`. The codes,
-and how to handle each, are on the [Errors](./errors) page.
+Every platform failure arrives as a `SecureSignerException`. It carries:
+
+- a `code` (`SignerErrorCode`);
+- the `rawCode` string exactly as the platform sent it;
+- a `message` that never contains key material;
+- optional `details`.
+
+The codes, and how to handle each, are on the [Errors](./errors) page.
 
 ## Software fallback
 
