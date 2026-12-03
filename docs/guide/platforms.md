@@ -32,8 +32,8 @@ gaps that are documented rather than hidden.
   [Getting started](./getting-started#android).
 - **User-present keys on API 24 to 29 are biometric-only.** Before Android 11
   the platform has no per-operation key that also accepts the device
-  credential, so on those releases a device with only a PIN, pattern or
-  password cannot create a user-present key; key generation fails with
+  credential. So on those releases a device with only a PIN, pattern or
+  password cannot create a user-present key. Key generation fails with
   `keystoreFailure`. From API 30 the key accepts `BIOMETRIC_STRONG` or the
   device credential, and so does the prompt.
 - **Per-operation authorisation.** Each user-present signature needs its own
@@ -46,9 +46,9 @@ gaps that are documented rather than hidden.
 - **A failed `overwrite` has one narrow window.** `overwrite: true` deletes
   the old key before generating the new one, because AndroidKeyStore cannot
   rename an alias. Capability checks run first, so the common failures leave
-  the old key in place; but if the keymaster advertises hardware and then
-  produces a software key for a `requireHardware: true` call, the old key is
-  already gone.
+  the old key in place. The window: the keymaster advertises hardware, then
+  produces a software key for a `requireHardware: true` call. By then the old
+  key is already gone.
 
 ## iOS and macOS
 
@@ -114,9 +114,9 @@ software fallback, and says so. If you need hardware there, the plugin's
   key as a **software** key only. See [Migrating devices](./migration).
 - **Curves other than P-256, and algorithms other than ES256.** The Secure
   Enclave supports P-256 only, and the API is built around ES256.
-- **Key attestation.** The plugin reports where a key lives, but it does not
-  return Android key attestation certificates or any Apple equivalent, so your
-  backend cannot independently check that claim.
+- **Key attestation.** The plugin reports where a key lives. It does not return
+  Android key attestation certificates or any Apple equivalent, so your backend
+  cannot independently check that claim.
 - **Exporting a private key.** There is no API for it, by design.
 
 ## Platform support
@@ -129,8 +129,8 @@ software fallback, and says so. If you need hardware there, the plugin's
 | **Web**             | Pure-Dart `pointycastle` fallback             | `software`                       | Implemented, unit-tested                    |
 | **Windows / Linux** | Pure-Dart fallback                            | `software`                       | **No native implementation.** See below     |
 
-The Secure Enclave supports exactly one curve — NIST P-256 — which is also
-the curve JWS ES256 requires, so there is no protocol mismatch to work around.
+The Secure Enclave supports exactly one curve: NIST P-256. It is also the
+curve JWS ES256 requires, so there is no protocol mismatch to work around.
 
 ### Windows
 
